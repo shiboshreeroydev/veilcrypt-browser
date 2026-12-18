@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VeilCrypt Browser</title>
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="tabbar">
+  <div id="tabs" role="tablist"></div>
+  <button id="new-tab-btn" class="icon-btn" title="New tab (Ctrl+T)">+</button>
+  <div id="mode-badge" class="hidden">GHOST</div>
+</header>
+
+<div id="toolbar">
+  <button id="back-btn" class="icon-btn" title="Back (Alt+Left)">&#8592;</button>
+  <button id="forward-btn" class="icon-btn" title="Forward (Alt+Right)">&#8594;</button>
+  <button id="reload-btn" class="icon-btn" title="Reload (Ctrl+R)">&#8635;</button>
+  <button id="home-btn" class="icon-btn" title="Home">⌂</button>
+  <div id="omnibox">
+    <span id="omni-icon" title="Connection security">🔒</span>
+    <input id="address" type="text" placeholder="Search or type a web address — .onion works in Tor mode" spellcheck="false" autocomplete="off">
+    <button id="star-btn" class="icon-btn small" title="Bookmark this page (saved in encrypted vault)">☆</button>
+  </div>
+  <button id="shield-btn" class="pill" title="Trackers blocked this session — click for privacy settings">🛡 <span id="blocked-count">0</span></button>
+  <button id="tor-btn" class="pill tor-off" title="Tor mode: route all tabs through Tor (fail-closed)">🧅 Tor: Off</button>
+  <button id="ghost-btn" class="icon-btn" title="Ghost (private) mode — in-memory session, nothing saved">👻</button>
+  <button id="vault-btn" class="icon-btn" title="Encrypted vault">🔐</button>
+  <button id="downloads-btn" class="icon-btn" title="Downloads">⬇</button>
+  <button id="panic-btn" class="icon-btn panic" title="Panic (Ctrl+Shift+P): close all tabs, clear data, lock vault">⚠</button>
+  <button id="menu-btn" class="icon-btn" title="Menu">☰</button>
+</div>
+<div id="loading-bar" class="hidden"><div id="loading-fill"></div></div>
+
+<div id="findbar" class="hidden">
+  <input id="find-input" type="text" placeholder="Find in page" spellcheck="false">
+  <span id="find-result"></span>
+  <button id="find-prev" class="icon-btn small">↑</button>
+  <button id="find-next" class="icon-btn small">↓</button>
+  <button id="find-close" class="icon-btn small">✕</button>
+</div>
+
+<div id="permission-bar" class="hidden">
+  <span id="permission-text"></span>
+  <button id="permission-allow" class="btn primary">Allow once for this site</button>
+  <button id="permission-deny" class="btn">Block</button>
+</div>
+<div id="toast" class="hidden"></div>
+
+<main id="content">
+  <section id="newtab">
+    <img id="newtab-logo" src="../../assets/logo.png" alt="VeilCrypt Browser logo">
+    <h1>VeilCrypt Browser</h1>
+    <p class="tagline">Hard-encrypted. Tor-ready. Tracker-proof.</p>
+    <div id="newtab-search-wrap">
+      <input id="newtab-search" type="text" placeholder="Search privately or type an address…" spellcheck="false" autocomplete="off">
+      <button id="newtab-go" class="btn primary">Go</button>
+    </div>
+    <div id="status-cards">
+      <div class="card" id="card-tor"><div class="card-title">🧅 Tor</div><div class="card-value" id="card-tor-value">Off</div><button class="btn small" id="card-tor-btn">Turn on Tor</button></div>
+      <div class="card" id="card-vault"><div class="card-title">🔐 Vault</div><div class="card-value" id="card-vault-value">Locked</div><button class="btn small" id="card-vault-btn">Open vault</button></div>
+      <div class="card"><div class="card-title">🛡 Trackers blocked</div><div class="card-value" id="card-blocked-value">0</div><button class="btn small" id="card-privacy-btn">Privacy settings</button></div>
+      <div class="card"><div class="card-title">👻 Mode</div><div class="card-value" id="card-mode-value">Normal</div><button class="btn small" id="card-ghost-btn">Ghost mode</button></div>
+    </div>
+    <div id="shortcuts">
+      <button class="shortcut" data-url="https://duckduckgo.com/">DuckDuckGo</button>
+      <button class="shortcut" data-url="https://check.torproject.org/">Check Tor</button>
+      <button class="shortcut" data-url="https://www.wikipedia.org/">Wikipedia</button>
+      <button class="shortcut" data-url="https://github.com/">GitHub</button>
+      <button class="shortcut" data-url="https://www.youtube.com/">YouTube</button>
+      <button class="shortcut" data-url="https://proton.me/mail">Proton Mail</button>
+    </div>
+    <p class="honest">VeilCrypt is a Chromium-based browser with Tor routing and an encrypted vault.
+    Tor mode hides your IP from websites, but no browser makes you 100% anonymous — see Help → Security for honest limits.</p>
+  </section>
+
+  <section id="error-page" class="hidden">
+    <h2 id="error-title">Page could not load</h2>
+    <p id="error-text"></p>
+    <p id="error-url" class="mono"></p>
+    <div class="row">
+      <button id="error-retry" class="btn primary">Try again</button>
+      <button id="error-tor" class="btn hidden">Turn on Tor</button>
+      <button id="error-home" class="btn">New tab</button>
+    </div>
+  </section>
+  <!-- webviews are inserted here -->
+</main>
+
+<aside id="panel" class="hidden">
+  <div id="panel-head">
+    <h2 id="panel-title">Menu</h2>
+    <button id="panel-close" class="icon-btn">✕</button>
+  </div>
+  <div id="panel-body"></div>
+</aside>
+
+<script src="renderer.js"></script>
+</body>
+</html>

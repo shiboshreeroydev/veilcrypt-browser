@@ -1,0 +1,75 @@
+{
+  "name": "veilcrypt-browser",
+  "version": "1.0.0",
+  "description": "VeilCrypt Browser \u2014 Hard-encrypted. Tor-ready. Tracker-proof. A Chromium-based (Electron) privacy browser for Windows with Tor routing and an AES-256-GCM encrypted vault.",
+  "main": "src/main.js",
+  "author": "Shiboshree Roy (Qodora Software Solution Service Ltd.)",
+  "license": "MIT",
+  "scripts": {
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "pack:dir": "electron-builder --dir",
+    "pack:win": "electron-builder --win portable --x64",
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.qodora.veilcrypt",
+    "copyright": "Copyright \u00a9 2026 Shiboshree Roy",
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "filter": [
+          "**/*"
+        ],
+        "from": "vendor/tor-win",
+        "to": "tor-win"
+      }
+    ],
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "README.md",
+      "LICENSE",
+      "SECURITY.md",
+      "CHANGELOG.md",
+      "scripts/**/*"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "shortcutName": "VeilCrypt Browser"
+    },
+    "portable": {
+      "artifactName": "VeilCrypt-Browser-${version}-portable.exe"
+    },
+    "productName": "VeilCrypt Browser",
+    "win": {
+      "artifactName": "VeilCrypt-Browser-${version}-${arch}.${ext}",
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        },
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "portable"
+        }
+      ],
+      "signExecutable": false
+    }
+  }
+}

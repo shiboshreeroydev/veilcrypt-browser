@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="VeilCrypt Browser logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#1B1035"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/><stop offset="0.55" stop-color="#38BDF8"/><stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bg)"/>
+  <!-- shield -->
+  <path d="M512 168 L796 268 V512 C796 696 676 812 512 884 C348 812 228 696 228 512 V268 Z"
+        fill="#0E1729" stroke="url(#shield)" stroke-width="34" stroke-linejoin="round"/>
+  <!-- eye -->
+  <path d="M330 500 Q512 356 694 500 Q512 644 330 500 Z" fill="none" stroke="url(#shield)" stroke-width="30" stroke-linejoin="round"/>
+  <circle cx="512" cy="500" r="96" fill="url(#iris)"/>
+  <!-- keyhole pupil -->
+  <circle cx="512" cy="478" r="34" fill="#0B1220"/>
+  <path d="M494 500 L530 500 L544 572 L480 572 Z" fill="#0B1220"/>
+  <circle cx="486" cy="462" r="12" fill="#FFFFFF" opacity="0.85"/>
+</svg>

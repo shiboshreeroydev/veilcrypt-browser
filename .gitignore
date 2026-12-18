@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+# Bundled Tor engine binaries are fetched by scripts/download-tor.ps1
+# (official dist.torproject.org, SHA-256 pinned) — not committed to git.
+vendor/
+# Local user data / secrets must never be committed
+*.vault.json
+vault.json
+settings.json
+tor-data/
+easylist-domains.json
+*.log
+.DS_Store
+Thumbs.db

@@ -32,6 +32,16 @@ Include: version, Windows version, steps to reproduce, and impact.
   HTTPS-Only upgrades on, DNT + Sec-GPC headers on, cross-site referrer trimming
   on, WebRTC non-proxied UDP disabled (startup policy).
 
+- **Library store (v2):** history, bookmarks, sidebar notes, session snapshot and
+  download records live in `library.json` in the user profile as plain JSON (the
+  same trade-off as Chrome's History/Bookmarks files). Passwords and secure notes
+  never go there — they stay in the encrypted vault. Ghost mode writes nothing to
+  the library; Panic clears history/session/download records; Wipe deletes it.
+- **IPC (v2):** settings writes are whitelisted and type-checked in the main
+  process; page screenshot/PDF/print only act on guest webview contents; the only
+  external URL the app will open in the system browser is this project's GitHub
+  release page (update check). Update checks never download or install code.
+
 ## Known limits (honest list)
 - VeilCrypt is Chromium-based and is **not** a replacement for Tor Browser's
   anti-fingerprinting hardening. It does not claim stronger anonymity than Tor.

@@ -1,7 +1,7 @@
 {
   "name": "veilcrypt-browser",
-  "version": "1.0.0",
-  "description": "VeilCrypt Browser \u2014 Hard-encrypted. Tor-ready. Tracker-proof. A Chromium-based (Electron) privacy browser for Windows with Tor routing and an AES-256-GCM encrypted vault.",
+  "version": "2.0.0",
+  "description": "VeilCrypt Browser v2 Professional \u2014 a Chrome-class powerful browser for Windows: tabs, omnibox, bookmarks/history/downloads library, command palette, split view, reader summary, Tor routing (fail-closed) and an AES-256-GCM encrypted vault. Chromium-based (Electron), original branding.",
   "main": "src/main.js",
   "author": "Shiboshree Roy (Qodora Software Solution Service Ltd.)",
   "license": "MIT",

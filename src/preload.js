@@ -4,11 +4,16 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('veil', {
   getState: () => ipcRenderer.invoke('state:get'),
   setSettings: (patch) => ipcRenderer.invoke('settings:set', patch),
+  windowToggleFullscreen: () => ipcRenderer.invoke('window:toggle-fullscreen'),
+  windowSetFullscreen: (on) => ipcRenderer.invoke('window:set-fullscreen', on),
+  windowGetState: () => ipcRenderer.invoke('window:get-state'),
+  windowMaximize: () => ipcRenderer.invoke('window:maximize'),
   setTor: (on) => ipcRenderer.invoke('tor:set', on),
   torNewIdentity: () => ipcRenderer.invoke('tor:new-identity'),
   setGhost: (on) => ipcRenderer.invoke('ghost:set', on),
   panic: () => ipcRenderer.invoke('panic'),
   wipeAll: (confirm) => ipcRenderer.invoke('wipe:all', confirm),
+  // Vault
   vaultCreate: (pw) => ipcRenderer.invoke('vault:create', pw),
   vaultUnlock: (pw) => ipcRenderer.invoke('vault:unlock', pw),
   vaultLock: () => ipcRenderer.invoke('vault:lock'),
@@ -19,9 +24,36 @@ contextBridge.exposeInMainWorld('veil', {
   vaultDelete: (kind, id) => ipcRenderer.invoke('vault:delete', kind, id),
   vaultClearHistory: () => ipcRenderer.invoke('vault:clear-history'),
   generatePassword: (len, symbols) => ipcRenderer.invoke('password:generate', len, symbols),
+  // v2 Library
+  libraryGet: () => ipcRenderer.invoke('library:get'),
+  historyAdd: (item) => ipcRenderer.invoke('history:add', item),
+  historySearch: (q) => ipcRenderer.invoke('history:search', q),
+  historyDelete: (id) => ipcRenderer.invoke('history:delete', id),
+  historyClear: () => ipcRenderer.invoke('history:clear'),
+  bookmarkAdd: (item) => ipcRenderer.invoke('bookmarks:add', item),
+  bookmarkUpdate: (id, patch) => ipcRenderer.invoke('bookmarks:update', id, patch),
+  bookmarkDelete: (id) => ipcRenderer.invoke('bookmarks:delete', id),
+  bookmarksExportData: (format) => ipcRenderer.invoke('bookmarks:export-data', format),
+  bookmarksImportData: (text, format) => ipcRenderer.invoke('bookmarks:import-data', text, format),
+  bookmarksExportFile: (format) => ipcRenderer.invoke('bookmarks:export-file', format),
+  bookmarksImportFile: () => ipcRenderer.invoke('bookmarks:import-file'),
+  notesSet: (notes) => ipcRenderer.invoke('notes:set', notes),
+  sessionSave: (sess) => ipcRenderer.invoke('session:save', sess),
+  sessionSaveSync: (sess) => ipcRenderer.sendSync('session:save-sync', sess),
+  sessionClear: () => ipcRenderer.invoke('session:clear'),
+  clearData: (opts) => ipcRenderer.invoke('data:clear', opts),
+  permissionsList: () => ipcRenderer.invoke('permissions:list'),
+  permissionsReset: () => ipcRenderer.invoke('permissions:reset'),
+  // Downloads / page tools / updates
   openDownloadFolder: (p) => ipcRenderer.invoke('downloads:open-folder', p),
   openDownloadFile: (p) => ipcRenderer.invoke('downloads:open-file', p),
   clearDownloads: () => ipcRenderer.invoke('downloads:clear'),
+  downloadControl: (id, action) => ipcRenderer.invoke('downloads:control', id, action),
+  pageScreenshot: (id) => ipcRenderer.invoke('page:screenshot', id),
+  pagePdf: (id) => ipcRenderer.invoke('page:pdf', id),
+  pagePrint: (id) => ipcRenderer.invoke('page:print', id),
+  updateCheck: () => ipcRenderer.invoke('update:check'),
+  updateOpen: (url) => ipcRenderer.invoke('update:open', url),
   copy: (text) => ipcRenderer.invoke('clipboard:copy', text),
   contextMenu: (params) => ipcRenderer.invoke('context-menu', params),
   permissionRespond: (id, allow) => ipcRenderer.invoke('permission:respond', id, allow),
@@ -29,7 +61,8 @@ contextBridge.exposeInMainWorld('veil', {
   chooseDownloadDir: () => ipcRenderer.invoke('dialog:download-dir'),
   on: (channel, fn) => {
     const allowed = ['tor-status', 'vault-changed', 'blocked-count', 'downloads-changed',
-      'open-tab', 'nav-command', 'shortcut', 'notice', 'permission-request', 'cert-error', 'tor-blocked-navigation'];
+      'open-tab', 'nav-command', 'shortcut', 'notice', 'permission-request', 'cert-error',
+      'tor-blocked-navigation', 'shield-changed', 'search-selection', 'system-theme', 'window-state', 'guest-zoom'];
     if (!allowed.includes(channel)) return;
     ipcRenderer.on(channel, (_e, payload) => fn(payload));
   },

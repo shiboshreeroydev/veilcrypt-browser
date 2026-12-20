@@ -1,11 +1,9 @@
 'use strict';
 const crypto = require('crypto');
 
-const SEARCH_ENGINES = {
-  duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=%s' },
-  brave: { name: 'Brave Search', url: 'https://search.brave.com/search?q=%s' },
-  startpage: { name: 'Startpage', url: 'https://www.startpage.com/sp/search?query=%s' },
-};
+// Search engines live in browser-core (shared with renderer); re-exported here
+// so existing main-process callers keep working. DuckDuckGo stays the default.
+const { SEARCH_ENGINES } = require('./browser-core');
 
 function searchUrl(query, engine) {
   const e = SEARCH_ENGINES[engine] || SEARCH_ENGINES.duckduckgo;
@@ -25,7 +23,7 @@ function normalizeInput(raw, engine) {
   if (!input) return 'about:newtab';
   if (/^about:(newtab|blank)$/i.test(input)) return input.toLowerCase();
   if (/^https?:\/\//i.test(input)) return input;
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input)) return null; // other schemes blocked by caller
+  if (/^[a-z][a-z0-9+.-]*:/i.test(input) && !looksLikeHost(input)) return null; // other schemes blocked
   if (looksLikeHost(input)) {
     const host = input.split(/[/?#]/)[0].toLowerCase();
     const isLocal = host.startsWith('localhost') || /^\d+\.\d+\.\d+\.\d+/.test(host);

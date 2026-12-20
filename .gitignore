@@ -8,6 +8,7 @@ vendor/
 *.vault.json
 vault.json
 settings.json
+library.json
 tor-data/
 easylist-domains.json
 *.log

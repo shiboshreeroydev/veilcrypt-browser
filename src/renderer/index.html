@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -9,37 +9,55 @@
 </head>
 <body>
 <header id="tabbar">
+  <button id="tab-search-btn" class="icon-btn small" data-icon="chevron-down" aria-label="Search tabs" title="Search tabs (Ctrl+Shift+A)"></button>
   <div id="tabs" role="tablist"></div>
-  <button id="new-tab-btn" class="icon-btn" title="New tab (Ctrl+T)">+</button>
+  <button id="new-tab-btn" class="icon-btn" data-icon="plus" aria-label="New tab" title="New tab (Ctrl+T)"></button>
   <div id="mode-badge" class="hidden">GHOST</div>
 </header>
+<div id="tab-search-pop" class="pop hidden">
+  <input id="tab-search-input" type="text" placeholder="Search open tabs…" spellcheck="false" autocomplete="off">
+  <div id="tab-search-list"></div>
+</div>
 
 <div id="toolbar">
-  <button id="back-btn" class="icon-btn" title="Back (Alt+Left)">&#8592;</button>
-  <button id="forward-btn" class="icon-btn" title="Forward (Alt+Right)">&#8594;</button>
-  <button id="reload-btn" class="icon-btn" title="Reload (Ctrl+R)">&#8635;</button>
-  <button id="home-btn" class="icon-btn" title="Home">⌂</button>
-  <div id="omnibox">
-    <span id="omni-icon" title="Connection security">🔒</span>
-    <input id="address" type="text" placeholder="Search or type a web address — .onion works in Tor mode" spellcheck="false" autocomplete="off">
-    <button id="star-btn" class="icon-btn small" title="Bookmark this page (saved in encrypted vault)">☆</button>
+  <button id="back-btn" class="icon-btn" data-icon="back" aria-label="Back" title="Back (Alt+Left)"></button>
+  <button id="forward-btn" class="icon-btn" data-icon="forward" aria-label="Forward" title="Forward (Alt+Right)"></button>
+  <button id="reload-btn" class="icon-btn" data-icon="reload" aria-label="Reload" title="Reload (Ctrl+R)"></button>
+  <button id="home-btn" class="icon-btn" data-icon="home" aria-label="Home" title="Home"></button>
+  <div id="omnibox-wrap">
+    <div id="omnibox">
+      <button id="omni-icon" data-icon="shield" aria-label="Site information" title="Site information"></button>
+      <input id="address" type="text" placeholder="Search or type a web address — .onion works in Tor mode" spellcheck="false" autocomplete="off">
+      <span id="zoom-badge" class="hidden" title="Zoom — click to reset"></span>
+      <button id="star-btn" class="icon-btn small" data-icon="star" aria-label="Bookmark this page" title="Bookmark this page (Ctrl+D)"></button>
+    </div>
+    <div id="omni-suggestions" class="hidden"></div>
   </div>
-  <button id="shield-btn" class="pill" title="Trackers blocked this session — click for privacy settings">🛡 <span id="blocked-count">0</span></button>
-  <button id="tor-btn" class="pill tor-off" title="Tor mode: route all tabs through Tor (fail-closed)">🧅 Tor: Off</button>
-  <button id="ghost-btn" class="icon-btn" title="Ghost (private) mode — in-memory session, nothing saved">👻</button>
-  <button id="vault-btn" class="icon-btn" title="Encrypted vault">🔐</button>
-  <button id="downloads-btn" class="icon-btn" title="Downloads">⬇</button>
-  <button id="panic-btn" class="icon-btn panic" title="Panic (Ctrl+Shift+P): close all tabs, clear data, lock vault">⚠</button>
-  <button id="menu-btn" class="icon-btn" title="Menu">☰</button>
+  <button id="shield-btn" class="pill" data-icon="shield" aria-label="Shield: trackers blocked on this site" title="Shield: trackers blocked on this site"><span data-icon-slot></span><span id="blocked-count" class="count-badge">0</span></button>
+  <button id="tor-btn" class="pill tor-off" data-icon="tor" aria-label="Tor mode" title="Tor mode: route all tabs through Tor (fail-closed)"><span data-icon-slot></span><span id="tor-label">Tor: Off</span></button>
+  <button id="split-btn" class="icon-btn" data-icon="split" aria-label="Split view" title="Split view (two panes)"></button>
+  <button id="fullscreen-btn" class="icon-btn" data-icon="fullscreen" aria-label="Full display" title="Full display (F11)"></button>
+  <div id="zoom-controls" title="Page zoom — Ctrl+Plus / Ctrl+Minus / Ctrl+0, or Ctrl+mouse-wheel on the page">
+    <button id="zoom-out-btn" class="icon-btn small" data-icon="minus" aria-label="Zoom out" title="Zoom out (Ctrl+Minus)"></button>
+    <button id="zoom-level-btn" title="Page zoom — click to reset to default (Ctrl+0)">125%</button>
+    <button id="zoom-in-btn" class="icon-btn small" data-icon="plus" aria-label="Zoom in" title="Zoom in — make page bigger (Ctrl+Plus)"></button>
+  </div>
+  <button id="notes-btn" class="icon-btn" data-icon="notes" aria-label="Sidebar notes" title="Sidebar notes"></button>
+  <button id="ghost-btn" class="icon-btn" data-icon="ghost" aria-label="Ghost private mode" title="Ghost (private) mode — in-memory session, nothing saved (Ctrl+Shift+N)"></button>
+  <button id="vault-btn" class="icon-btn" data-icon="lock" aria-label="Encrypted vault" title="Encrypted vault"></button>
+  <button id="downloads-btn" class="icon-btn" data-icon="download" aria-label="Downloads" title="Downloads (Ctrl+J)"></button>
+  <button id="panic-btn" class="icon-btn panic" data-icon="warning" aria-label="Panic" title="Panic (Ctrl+Shift+P): close all tabs, clear data, lock vault"></button>
+  <button id="menu-btn" class="icon-btn" data-icon="menu" aria-label="Menu" title="Menu"></button>
 </div>
+<div id="bookmarks-bar" class="hidden"></div>
 <div id="loading-bar" class="hidden"><div id="loading-fill"></div></div>
 
 <div id="findbar" class="hidden">
   <input id="find-input" type="text" placeholder="Find in page" spellcheck="false">
   <span id="find-result"></span>
-  <button id="find-prev" class="icon-btn small">↑</button>
-  <button id="find-next" class="icon-btn small">↓</button>
-  <button id="find-close" class="icon-btn small">✕</button>
+  <button id="find-prev" class="icon-btn small" data-icon="chevron-up" aria-label="Find previous"></button>
+  <button id="find-next" class="icon-btn small" data-icon="chevron-down" aria-label="Find next"></button>
+  <button id="find-close" class="icon-btn small" data-icon="close" aria-label="Close find bar"></button>
 </div>
 
 <div id="permission-bar" class="hidden">
@@ -47,33 +65,45 @@
   <button id="permission-allow" class="btn primary">Allow once for this site</button>
   <button id="permission-deny" class="btn">Block</button>
 </div>
+<div id="restore-bar" class="hidden">
+  <span id="restore-text"></span>
+  <button id="restore-yes" class="btn primary small">Restore tabs</button>
+  <button id="restore-no" class="btn small">Dismiss</button>
+</div>
 <div id="toast" class="hidden"></div>
+<div id="tab-context" class="pop context hidden"></div>
 
 <main id="content">
   <section id="newtab">
-    <img id="newtab-logo" src="../../assets/logo.png" alt="VeilCrypt Browser logo">
-    <h1>VeilCrypt Browser</h1>
-    <p class="tagline">Hard-encrypted. Tor-ready. Tracker-proof.</p>
-    <div id="newtab-search-wrap">
-      <input id="newtab-search" type="text" placeholder="Search privately or type an address…" spellcheck="false" autocomplete="off">
-      <button id="newtab-go" class="btn primary">Go</button>
+    <div id="newtab-inner">
+      <img id="newtab-logo" src="../../assets/logo.png" alt="VeilCrypt Browser logo">
+      <h1>VeilCrypt Browser</h1>
+      <p class="tagline">Professional. Powerful. Private. <span id="newtab-version"></span></p>
+      <div id="newtab-search-wrap">
+        <input id="newtab-search" type="text" placeholder="Search privately or type an address…  (Ctrl+K for commands)" spellcheck="false" autocomplete="off">
+        <button id="newtab-go" class="btn primary">Go</button>
+      </div>
+      <div id="status-cards">
+        <div class="card" id="card-tor"><div class="card-title"><span data-icon="tor"></span>Tor</div><div class="card-value" id="card-tor-value">Off</div><button class="btn small" id="card-tor-btn">Turn on Tor</button></div>
+        <div class="card" id="card-vault"><div class="card-title"><span data-icon="lock"></span>Vault</div><div class="card-value" id="card-vault-value">Locked</div><button class="btn small" id="card-vault-btn">Open vault</button></div>
+        <div class="card"><div class="card-title"><span data-icon="shield"></span>Trackers blocked</div><div class="card-value" id="card-blocked-value">0</div><button class="btn small" id="card-privacy-btn">Privacy settings</button></div>
+        <div class="card"><div class="card-title"><span data-icon="ghost"></span>Mode</div><div class="card-value" id="card-mode-value">Normal</div><button class="btn small" id="card-ghost-btn">Ghost mode</button></div>
+      </div>
+      <h3 class="nt-head">Shortcuts</h3>
+      <div id="shortcuts"></div>
+      <div id="newtab-library">
+        <div class="nt-col">
+          <h3 class="nt-head">Recent</h3>
+          <div id="newtab-recent" class="nt-list"><p class="empty">No history yet.</p></div>
+        </div>
+        <div class="nt-col">
+          <h3 class="nt-head">Bookmarks</h3>
+          <div id="newtab-bookmarks" class="nt-list"><p class="empty">No bookmarks yet — press Ctrl+D on a page.</p></div>
+        </div>
+      </div>
+      <p class="honest">VeilCrypt is a Chromium-based professional browser with Tor routing and an encrypted vault.
+      Tor mode hides your IP from websites, but no browser makes you 100% anonymous — see Menu, then Help &amp; Security for honest limits.</p>
     </div>
-    <div id="status-cards">
-      <div class="card" id="card-tor"><div class="card-title">🧅 Tor</div><div class="card-value" id="card-tor-value">Off</div><button class="btn small" id="card-tor-btn">Turn on Tor</button></div>
-      <div class="card" id="card-vault"><div class="card-title">🔐 Vault</div><div class="card-value" id="card-vault-value">Locked</div><button class="btn small" id="card-vault-btn">Open vault</button></div>
-      <div class="card"><div class="card-title">🛡 Trackers blocked</div><div class="card-value" id="card-blocked-value">0</div><button class="btn small" id="card-privacy-btn">Privacy settings</button></div>
-      <div class="card"><div class="card-title">👻 Mode</div><div class="card-value" id="card-mode-value">Normal</div><button class="btn small" id="card-ghost-btn">Ghost mode</button></div>
-    </div>
-    <div id="shortcuts">
-      <button class="shortcut" data-url="https://duckduckgo.com/">DuckDuckGo</button>
-      <button class="shortcut" data-url="https://check.torproject.org/">Check Tor</button>
-      <button class="shortcut" data-url="https://www.wikipedia.org/">Wikipedia</button>
-      <button class="shortcut" data-url="https://github.com/">GitHub</button>
-      <button class="shortcut" data-url="https://www.youtube.com/">YouTube</button>
-      <button class="shortcut" data-url="https://proton.me/mail">Proton Mail</button>
-    </div>
-    <p class="honest">VeilCrypt is a Chromium-based browser with Tor routing and an encrypted vault.
-    Tor mode hides your IP from websites, but no browser makes you 100% anonymous — see Help → Security for honest limits.</p>
   </section>
 
   <section id="error-page" class="hidden">
@@ -86,17 +116,28 @@
       <button id="error-home" class="btn">New tab</button>
     </div>
   </section>
+  <div id="split-divider" class="hidden"></div>
   <!-- webviews are inserted here -->
 </main>
 
 <aside id="panel" class="hidden">
   <div id="panel-head">
     <h2 id="panel-title">Menu</h2>
-    <button id="panel-close" class="icon-btn">✕</button>
+    <button id="panel-close" class="icon-btn" data-icon="close" aria-label="Close panel"></button>
   </div>
   <div id="panel-body"></div>
 </aside>
 
+<div id="palette" class="hidden">
+  <div id="palette-box">
+    <input id="palette-input" type="text" placeholder="Type a command — new tab, history, Tor, PDF, reader…" spellcheck="false" autocomplete="off">
+    <div id="palette-list"></div>
+    <div id="palette-foot">Arrow keys navigate · Enter run · Esc close</div>
+  </div>
+</div>
+
+<script src="../lib/browser-core.js"></script>
+<script src="icons.js"></script>
 <script src="renderer.js"></script>
 </body>
 </html>
